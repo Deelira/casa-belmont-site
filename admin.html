@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex,nofollow">
+<title>Administração — Casa Belmont</title>
+<meta name="description" content="Página de administração da vitrine da Casa Belmont. Acesso da equipe do salão.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2317100b'/%3E%3Ctext x='32' y='43' font-family='Georgia,serif' font-size='30' fill='%23c9a35c' text-anchor='middle'%3EB%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="assets/css/style.css">
+<style>[hidden]{display:none!important}html.adm-conectado #formLogin,html.adm-conectado .login-demo,html.adm-conectado #painel .painel-sub{display:none!important}html.adm-conectado #formPost{display:grid!important}</style>
+<script>try{if(localStorage.getItem("casa-belmont-vitrine-logado")==="1")document.documentElement.classList.add("adm-conectado")}catch(e){}</script>
+</head>
+<body>
+
+<header class="topo admin-topo">
+  <a class="marca" href="index.html" aria-label="Casa Belmont — página do cliente">
+    <span class="monograma" aria-hidden="true">B</span>
+    <span class="marca-texto">
+      <span class="marca-nome">Casa Belmont</span>
+      <span class="marca-sub">Administração da vitrine</span>
+    </span>
+  </a>
+  <a class="btn btn-linha btn-topo" href="index.html">Ver página do cliente</a>
+</header>
+
+<main>
+  <p class="admin-aviso"><strong>Área da equipe do salão.</strong> É aqui que você posta a foto do resultado e administra a vitrine. A cliente, na página pública, só visualiza — ela não vê esta página nem nenhum botão de postar.</p>
+
+  <section class="secao secao-vitrine" id="administracao">
+    <div class="vitrine-grade admin-grade">
+      <aside class="painel" id="painel">
+        <h3>Área do salão</h3>
+        <p class="painel-sub">É aqui que você posta. Neste modelo, usa o login de demonstração:</p>
+        <p class="login-demo">Usuário <code>belmont</code> · Senha <code>demo123</code></p>
+
+        <form id="formLogin" class="form" autocomplete="off">
+          <label>Usuário
+            <input type="text" id="loginUsuario" placeholder="belmont" required>
+          </label>
+          <label>Senha
+            <input type="password" id="loginSenha" placeholder="demo123" required>
+          </label>
+          <button type="submit" class="btn btn-ouro btn-bloco">Entrar pra postar</button>
+          <p class="form-erro" id="loginErro" hidden>Usuário ou senha não conferem. Neste modelo é <strong>belmont</strong> / <strong>demo123</strong>.</p>
+        </form>
+
+        <form id="formPost" class="form" hidden>
+          <p class="painel-ola">Você entrou. Aqui você insere a foto do resultado:</p>
+          <label class="campo-foto">
+            <span id="fotoRotulo">Escolher a foto do resultado</span>
+            <input type="file" id="postFoto" accept="image/*" required>
+          </label>
+          <img id="fotoPreview" class="foto-preview" alt="Pré-visualização da foto escolhida" hidden>
+          <label>Legenda
+            <textarea id="postLegenda" rows="3" maxlength="280" placeholder="Ex.: Loiro iluminado de hoje ✨ Mechas + tratamento. Agenda pelo WhatsApp!" required></textarea>
+          </label>
+          <button type="submit" class="btn btn-ouro btn-bloco">Publicar na vitrine</button>
+          <p class="form-ok" id="postOk" hidden>Publicado! Já aparece na página da cliente neste aparelho.</p>
+          <button type="button" class="btn btn-linha btn-bloco" id="btnSair">Sair</button>
+        </form>
+        <p class="painel-nota">Neste modelo, as postagens ficam salvas no navegador deste aparelho e aparecem na página da cliente aberta no mesmo navegador. Na versão de verdade, ficam no servidor e aparecem pra todo mundo. Postagens suas podem ser excluídas aqui, estando logado.</p>
+      </aside>
+
+      <div class="feed-wrap">
+        <div class="feed-topo">
+          <span class="feed-perfil"><span class="monograma monograma-mini" aria-hidden="true">B</span> Casa Belmont <span class="verificado" title="Conta verificada no Instagram" aria-label="verificado">✓</span></span>
+          <span class="feed-handle">prévia da vitrine</span>
+        </div>
+        <div class="feed" id="feed" aria-live="polite"></div>
+        <p class="feed-nota">É assim que a cliente vê os resultados na página pública — sem login e sem botões de administração.</p>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="rodape">
+  <span class="monograma monograma-rodape" aria-hidden="true">B</span>
+  <p class="rodape-nome">Casa Belmont</p>
+  <p class="rodape-frase">Administração da vitrine · Rua Padre Rolim, 423 — Cajazeiras-PB</p>
+  <p class="rodape-credito">Página criada por <a href="https://alissonlira.com.br/" target="_blank" rel="noopener">Alisson Lira</a></p>
+</footer>
+
+<script>window.CASA_BELMONT_ADMIN = true;</script>
+<script src="assets/js/vitrine.js"></script>
+<script src="assets/js/admin.js"></script>
+<script src="assets/js/novidades.js"></script>
+</body>
+</html>
