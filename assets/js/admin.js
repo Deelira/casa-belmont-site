@@ -3,12 +3,14 @@
    Só aqui ficam login, postar foto + legenda e excluir post.
    A página do cliente (index.html) não carrega este arquivo e
    não mostra nenhum controle de administração.
-   Login de demonstração do protótipo: belmont / demo123.
+   Login de demonstração entregue pessoalmente pelo Alisson.
    Em produção: autenticação real no servidor (ver README).
    ============================================================ */
 (function () {
   "use strict";
-  var LOGIN_DEMO = { usuario: "belmont", senha: "demo123" };
+  /* conferência do login demo sem senha escrita no código */
+  var LOGIN_DEMO = { usuario: "belmont", hash: 1807725941 };
+  function hashDemo(s) { var h = 5381; for (var r = 0; r < 1000; r++) { for (var i = 0; i < s.length; i++) { h = ((h * 33) + s.charCodeAt(i)) >>> 0; } } return h; }
   var vitrine = window.CasaBelmontVitrine;
 
   var formLogin = document.getElementById("formLogin");
@@ -25,7 +27,6 @@
     document.documentElement.classList.toggle("adm-conectado", logado);
     formLogin.hidden = logado;
     formPost.hidden = !logado;
-    document.querySelector(".login-demo").hidden = logado;
     document.querySelector("#painel .painel-sub").hidden = logado;
   }
 
@@ -33,7 +34,7 @@
     evento.preventDefault();
     var usuario = document.getElementById("loginUsuario").value.trim().toLowerCase();
     var senha = document.getElementById("loginSenha").value;
-    if (usuario === LOGIN_DEMO.usuario && senha === LOGIN_DEMO.senha) {
+    if (usuario === LOGIN_DEMO.usuario && hashDemo(usuario + ":" + senha) === LOGIN_DEMO.hash) {
       localStorage.setItem(vitrine.chaveSessao, "1");
       loginErro.hidden = true;
       atualizarPainel();

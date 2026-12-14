@@ -48,10 +48,9 @@ Login de demonstração: entregue pessoalmente pelo Alisson ao cliente.
 - **Endereço do admin:** `admin.html` — publicado, fica
   https://casa-belmont-exemplo.netlify.app/admin.html (sem link na página
   da cliente; é para o Alisson apresentar direto à equipe do salão)
-- **Usuário:** `belmont`
-- **Senha:** `demo123`
+- **Login:** entregue pessoalmente pelo Alisson (não fica no repositório)
 
-O login também aparece na tela do admin. É só demonstração: postagens,
+É só demonstração: postagens, agenda, clientes e serviços
 curtidas e comentários ficam salvos **no navegador** (localStorage) do
 aparelho onde foram feitos. Não é um login seguro nem compartilhado; em
 produção isso vai para um servidor. A foto escolhida é reduzida no próprio

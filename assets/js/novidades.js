@@ -19,6 +19,13 @@ const NOVIDADES_CONFIG = {
   "selo": "#e5484d",
   "novidades": [
     {
+      "id": "gestao-completa-2026-12-14",
+      "data": "14/12/2026",
+      "titulo": "Agora você cuida da agenda e dos serviços aqui",
+      "texto": "Sua área ganhou um painel de gestão: atendimentos de hoje e dos próximos dias, clientes cadastradas, serviços do salão e postagens da vitrine — tudo num lugar só, junto de postar foto.",
+      "comoUsar": "cadastre a cliente com serviço, data e hora; mude o status pra confirmado, concluído ou cancelado; e edite os serviços quando quiser."
+    },
+    {
       "id": "adm-direto",
       "data": "13/12/2026",
       "titulo": "Entrou uma vez, não pede senha de novo",

@@ -8,7 +8,45 @@
 <meta name="description" content="Página de administração da vitrine da Casa Belmont. Acesso da equipe do salão.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2317100b'/%3E%3Ctext x='32' y='43' font-family='Georgia,serif' font-size='30' fill='%23c9a35c' text-anchor='middle'%3EB%3C/text%3E%3C/svg%3E">
 <link rel="stylesheet" href="assets/css/style.css">
-<style>[hidden]{display:none!important}html.adm-conectado #formLogin,html.adm-conectado .login-demo,html.adm-conectado #painel .painel-sub{display:none!important}html.adm-conectado #formPost{display:grid!important}</style>
+<style>[hidden]{display:none!important}html.adm-conectado #formLogin,html.adm-conectado #painel .painel-sub{display:none!important}html.adm-conectado #formPost{display:grid!important}:root{--g-cartao:var(--cartao);--g-campo:rgba(255,255,255,.04);--g-linha:var(--linha);--g-texto:var(--creme);--g-suave:var(--muted);--g-destaque:var(--ouro);--g-sobre:#171208;--g-ok:#a8d5a2;--g-perigo:#e8a08f}
+/* Gestão (dashboard + CRUD) — só no admin, nas cores da identidade */
+#gestao{display:none}
+html.adm-conectado #gestao{display:block}
+.g-wrap{max-width:1180px;margin:0 auto;padding:1.6rem 1.1rem 0}
+.g-cabeca h2{font-size:clamp(1.6rem,5vw,2.3rem);margin:0 0 .3rem}
+.g-cabeca p{color:var(--g-suave);margin:0 0 1.1rem}
+.g-cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:.8rem;margin-bottom:1.2rem}
+.g-card{background:var(--g-cartao);border:1px solid var(--g-linha);border-radius:16px;padding:1rem}
+.g-card strong{display:block;font-size:1.9rem;line-height:1.1;color:var(--g-destaque)}
+.g-card span{color:var(--g-suave);font-size:.86rem}
+.g-secao{background:var(--g-cartao);border:1px solid var(--g-linha);border-radius:18px;padding:1.1rem;margin-bottom:1.2rem}
+.g-secao h3{margin:0 0 .8rem;font-size:1.25rem}
+.g-secao-topo{display:flex;flex-wrap:wrap;gap:.7rem;align-items:center;justify-content:space-between}
+.g-busca{background:var(--g-campo);border:1px solid var(--g-linha);border-radius:99px;color:var(--g-texto);padding:.55rem 1rem;font:inherit;min-width:min(240px,100%)}
+.g-form{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:.8rem;margin:.6rem 0 1rem}
+.g-campo{display:grid;gap:.35rem;font-size:.88rem;font-weight:600;color:var(--g-suave)}
+.g-campo input,.g-campo select,.g-campo textarea{background:var(--g-campo);border:1px solid var(--g-linha);border-radius:12px;color:var(--g-texto);padding:.65rem .8rem;font:inherit;font-weight:400;width:100%;box-sizing:border-box}
+.g-campo input:focus,.g-campo select:focus,.g-campo textarea:focus,.g-busca:focus{outline:2px solid var(--g-destaque);outline-offset:1px}
+.g-form-acoes{display:flex;gap:.6rem;align-items:center;flex-wrap:wrap}
+.g-btn{background:var(--g-destaque);color:var(--g-sobre);border:0;border-radius:99px;padding:.7rem 1.4rem;font:inherit;font-weight:700;cursor:pointer;min-height:44px}
+.g-lista{display:grid;gap:.7rem}
+.g-item{border:1px solid var(--g-linha);border-radius:14px;padding:.85rem 1rem}
+.g-item-topo{display:flex;flex-wrap:wrap;gap:.5rem;align-items:center}
+.g-item-info{color:var(--g-suave);margin:.35rem 0 .6rem;font-size:.92rem;overflow-wrap:anywhere}
+.g-item-acoes{display:flex;flex-wrap:wrap;gap:.5rem;align-items:center}
+.g-mini{background:transparent;border:1px solid var(--g-linha);color:var(--g-texto);border-radius:99px;padding:.42rem .95rem;font:inherit;font-size:.86rem;cursor:pointer;text-decoration:none;min-height:36px;display:inline-flex;align-items:center}
+.g-excluir{color:var(--g-perigo)}
+.g-troca{background:var(--g-campo);border:1px solid var(--g-linha);border-radius:99px;color:var(--g-texto);padding:.42rem .7rem;font:inherit;font-size:.86rem;min-height:36px}
+.g-status{border-radius:99px;padding:.16rem .65rem;font-size:.76rem;font-weight:700;border:1px solid var(--g-linha);color:var(--g-suave)}
+.g-status-confirmado,.g-status-ativo{color:var(--g-ok);border-color:var(--g-ok)}
+.g-status-concluido{color:var(--g-destaque);border-color:var(--g-destaque)}
+.g-status-cancelado,.g-status-oculto{color:var(--g-perigo);border-color:var(--g-perigo)}
+.g-exemplo{border-radius:99px;padding:.16rem .65rem;font-size:.76rem;font-weight:700;background:var(--g-linha);color:var(--g-suave)}
+.g-proximos{list-style:none;margin:0;padding:0;display:grid;gap:.55rem}
+.g-vazio{color:var(--g-suave);margin:0}
+.g-nota{color:var(--g-suave);font-size:.85rem;margin:0 0 1rem}
+@media (max-width:480px){.g-cards{grid-template-columns:repeat(2,1fr)}.g-form{grid-template-columns:1fr}.g-busca{width:100%}}
+</style>
 <script>try{if(localStorage.getItem("casa-belmont-vitrine-logado")==="1")document.documentElement.classList.add("adm-conectado")}catch(e){}</script>
 </head>
 <body>
@@ -18,7 +56,7 @@
     <span class="monograma" aria-hidden="true">B</span>
     <span class="marca-texto">
       <span class="marca-nome">Casa Belmont</span>
-      <span class="marca-sub">Administração da vitrine</span>
+      <span class="marca-sub">Gestão e vitrine do salão</span>
     </span>
   </a>
   <a class="btn btn-linha btn-topo" href="index.html">Ver página do cliente</a>
@@ -27,22 +65,23 @@
 <main>
   <p class="admin-aviso"><strong>Área da equipe do salão.</strong> É aqui que você posta a foto do resultado e administra a vitrine. A cliente, na página pública, só visualiza — ela não vê esta página nem nenhum botão de postar.</p>
 
+  <div class="g-wrap"><div id="gestao" aria-live="polite"></div></div>
+
   <section class="secao secao-vitrine" id="administracao">
     <div class="vitrine-grade admin-grade">
       <aside class="painel" id="painel">
         <h3>Área do salão</h3>
-        <p class="painel-sub">É aqui que você posta. Neste modelo, usa o login de demonstração:</p>
-        <p class="login-demo">Usuário <code>belmont</code> · Senha <code>demo123</code></p>
+        <p class="painel-sub">É aqui que você posta e cuida da agenda do salão. Entra com o login que o Alisson te passou:</p>
 
         <form id="formLogin" class="form" autocomplete="off">
           <label>Usuário
-            <input type="text" id="loginUsuario" placeholder="belmont" required>
+            <input type="text" id="loginUsuario" placeholder="seu usuário" required>
           </label>
           <label>Senha
-            <input type="password" id="loginSenha" placeholder="demo123" required>
+            <input type="password" id="loginSenha" placeholder="••••••••" required>
           </label>
           <button type="submit" class="btn btn-ouro btn-bloco">Entrar pra postar</button>
-          <p class="form-erro" id="loginErro" hidden>Usuário ou senha não conferem. Neste modelo é <strong>belmont</strong> / <strong>demo123</strong>.</p>
+          <p class="form-erro" id="loginErro" hidden>Usuário ou senha não conferem. Confere e tenta de novo.</p>
         </form>
 
         <form id="formPost" class="form" hidden>
@@ -77,13 +116,14 @@
 <footer class="rodape">
   <span class="monograma monograma-rodape" aria-hidden="true">B</span>
   <p class="rodape-nome">Casa Belmont</p>
-  <p class="rodape-frase">Administração da vitrine · Rua Padre Rolim, 423 — Cajazeiras-PB</p>
+  <p class="rodape-frase">Gestão e vitrine do salão · Rua Padre Rolim, 423 — Cajazeiras-PB</p>
   <p class="rodape-credito">Página criada por <a href="https://alissonlira.com.br/" target="_blank" rel="noopener">Alisson Lira</a></p>
 </footer>
 
 <script>window.CASA_BELMONT_ADMIN = true;</script>
 <script src="assets/js/vitrine.js"></script>
 <script src="assets/js/admin.js"></script>
+<script src="assets/js/gestao.js"></script>
 <script src="assets/js/novidades.js"></script>
 </body>
 </html>
