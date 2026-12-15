@@ -19,6 +19,13 @@ const NOVIDADES_CONFIG = {
   "selo": "#e5484d",
   "novidades": [
     {
+          "id": "nicho-completo-2026-12-15",
+          "data": "15/12/2026",
+          "titulo": "Agenda completa: lembrete, lista de espera e ficha da cliente",
+          "texto": "Seu salão ganhou o pacote de agenda dos grandes: botão de lembrete/confirmação no WhatsApp com mensagem pronta, lista de espera quando a agenda lotar, avaliação pós-atendimento na página (só aparece a que você aprovar), sinal Pix configurável por você e a ficha da cliente com a fórmula da cor e o histórico de visitas.",
+          "comoUsar": "nos próximos atendimentos, toque em “Lembrar / confirmar”; quem entrar na lista de espera pela página aparece aqui para você chamar quando abrir vaga; cadastre a fórmula da cor na ficha de cada cliente."
+    },
+    {
       "id": "gestao-completa-2026-12-14",
       "data": "14/12/2026",
       "titulo": "Agora você cuida da agenda e dos serviços aqui",
